@@ -3,17 +3,46 @@
 <h1 align="center">Vidya AI</h1>
 
 <p align="center"><strong>Don’t just learn. Understand.</strong><br>
-A personal tutor that shows you exactly where your notes support its feedback.</p>
+A personal tutor that grades your reasoning and takes you back to the page that explains it.</p>
 
 <p align="center">
-  <a href="#how-to-evaluate-vidya-ai">Judge’s walkthrough</a> ·
-  <a href="#how-to-run-it">Quick start</a> ·
+  <strong><a href="https://vidya-ai-p1v6.onrender.com/">Launch Vidya AI ↗</a></strong>
+  &nbsp; · &nbsp;
+  <strong><a href="https://vidya-ai-p1v6.onrender.com/static/sample-materials/light-and-leaves.pdf">Get the sample PDF ↗</a></strong>
+  &nbsp; · &nbsp;
+  <strong><a href="https://vidya-ai-p1v6.onrender.com/#library">Open the library ↗</a></strong>
+</p>
+
+<p align="center">
+  <a href="#block-diagram">Learning flow</a> ·
   <a href="#system-architecture">Architecture</a> ·
-  <a href="#evaluation-results">Results</a> ·
-  <a href="static/sample-materials/light-and-leaves.pdf">Sample PDF</a>
+  <a href="#how-it-uses-ai">AI and grading</a> ·
+  <a href="#how-to-run-it">Local setup</a> ·
+  <a href="#evaluation-results">Results</a>
 </p>
 
 ---
+
+## How to evaluate Vidya AI
+
+**Judge’s task · Upload the sample document and answer five questions, some well and some badly.**
+
+Use the [live app](https://vidya-ai-p1v6.onrender.com/) as a guest. No installation, registration or personal API key is needed for the hosted demo. The first visit after inactivity may take about a minute.
+
+1. **Download** [Light & Leaves · 3 pages](https://vidya-ai-p1v6.onrender.com/static/sample-materials/light-and-leaves.pdf). If the PDF opens in your browser, use its download button. A [repository copy](static/sample-materials/light-and-leaves.pdf) is also included.
+2. **Upload** the saved PDF in the [Library](https://vidya-ai-p1v6.onrender.com/#library). Click **Choose File**, select `light-and-leaves.pdf`, then click **Add to library**.
+3. **Answer five questions.** Pick a topic and click **Check my understanding**. After each **Submit answer**, review the feedback and click **New question**. Stay on one topic to test how Vidya detects a pattern.
+4. **Inspect the evidence.** Open a page citation to compare the highlighted text with the PDF. Then visit **My understanding** to see how the five attempts affected your topic.
+
+| Attempt | Try answering this way | Check whether Vidya… |
+| :---: | --- | --- |
+| **1** | Give a complete explanation. | Recognizes every correct step. |
+| **2** | Answer accurately in your own words. | Accepts a paraphrase without requiring the textbook wording. |
+| **3** | Leave out one important step. | Gives partial credit and identifies the missing link. |
+| **4** | Give a deliberately incorrect explanation. | Explains the error using a passage from the PDF. |
+| **5** | Make a different mistake on the same topic. | Marks the topic **Weak** if two distinct answers scored below 4/10. |
+
+If the topic is weak, select **Practise my weak topics** to see a fresh question. The prompts and scores depend on the material and your answers.
 
 ## What it does
 
@@ -50,19 +79,15 @@ flowchart LR
 | Get a question at the right level | **Settings → Adaptive** uses up to three recent independent scores to adjust difficulty. |
 | Remember a difficult topic | **Revisit** starts at one day. Successful independent reviews when due extend the interval to three days, then seven. |
 
-## How to evaluate Vidya AI
-
-**Start without a key.** [Run the app](#how-to-run-it) and select **Try sample material**. In *Light & Leaves*, select **Water, stomata and gas exchange**, then open **Page 2**. Compare the highlighted passage with the example above. Guest access requires no registration.
-
-**With [AI enabled](#enable-ai-features)**, try these five checks.
+### More checks for judges
 
 | Check | Action | What to look for |
 | --- | --- | --- |
-| Grading | Answer five different sample questions. Include a paraphrase, a partial answer and a mistake. | A score out of 10, specific feedback and a page you can check. |
+| Source navigation | Select **Water, stomata and gas exchange**, open **Page 2**, then browse to pages 1 and 3. | The highlighted passage matches the source and all three pages are accessible. |
 | Unfamiliar material | Upload a new 10–20 page PDF. | Readable excerpts appear first. Verified topics link back to your document. |
 | Source limits | In **Ask Vidya**, ask the plant question above, then ask how many moons Jupiter has. | The plant answer cites the chapter. Vidya explains that the chapter does not cover Jupiter. |
 | Language | Translate an open question into Hindi or Gujarati. | The wording changes while the original evidence and topic history stay together. |
-| Recovery | Score below 4 on two different questions for one topic. Open **My understanding**. | The topic is marked **Weak**. Select **Practise my weak topics** for a fresh question. |
+| Assessment history | Open **My understanding** after switching languages. | Previous answers still count toward the same topic. |
 
 ## System architecture
 
@@ -122,9 +147,22 @@ Open **[http://127.0.0.1:8765](http://127.0.0.1:8765)** and choose **Try sample 
 
 The bundled sample opens without credentials. New topic extraction, generated questions, grading, chat and vision transcription need an internet connection and a configured provider.
 
-1. Stop the server. If you don’t already have an `.env` file, copy [`.env.example`](.env.example) to `.env` beside `run.py`.
+1. Stop the server. Create a plain text file named `.env` beside `run.py` if one does not already exist. If your copy includes `.env.example`, you can use it as a template.
 2. Fill in the settings below. Keep your key private and leave `.env` out of Git.
 3. Restart the server. Open the sample and choose **Check my understanding**.
+
+<details>
+<summary><strong>Local configuration template · replace the placeholders before starting</strong></summary>
+
+```dotenv
+ANTHROPIC_API_KEY=your_private_key
+ANTHROPIC_PRIMARY_MODEL=your_model_id
+ANTHROPIC_PRIMARY_RATES=input_price,output_price
+ANTHROPIC_VISION=false
+ENABLE_AI_FALLBACK=false
+```
+
+</details>
 
 | Variable | Value |
 | --- | --- |
