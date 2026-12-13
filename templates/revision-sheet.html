@@ -1,0 +1,97 @@
+{% set labels = {
+  "en": {
+    "title": "Revision sheet",
+    "practice": "Practice sheet",
+    "key": "Answer key",
+    "print": "Print or save PDF",
+    "library": "Back to library",
+    "home": "Home",
+    "practice_intro": "Write your answers from memory, then compare them with the answer key.",
+    "key_intro": "Compare your reasoning with each answer and its supporting passages.",
+    "recall": "Explain this concept in your own words. Which detail from the material supports your explanation?",
+    "page": "Page",
+    "empty": "Open this material in the study room and find its topics to build a revision sheet."
+  },
+  "hi": {
+    "title": "पुनरावृत्ति पत्रक",
+    "practice": "अभ्यास पत्र",
+    "key": "उत्तर कुंजी",
+    "print": "प्रिंट करें या PDF सहेजें",
+    "library": "लाइब्रेरी पर वापस जाएँ",
+    "home": "मुख्य पृष्ठ",
+    "practice_intro": "पहले याद से उत्तर लिखें, फिर उत्तर कुंजी से मिलाएँ।",
+    "key_intro": "अपने तर्क की तुलना उत्तर और स्रोत के अंशों से करें।",
+    "recall": "इस अवधारणा को अपने शब्दों में समझाएँ। सामग्री का कौन-सा विवरण आपकी व्याख्या का समर्थन करता है?",
+    "page": "पृष्ठ",
+    "empty": "पुनरावृत्ति पत्रक बनाने के लिए अध्ययन कक्ष में सामग्री खोलें और विषय खोजें।"
+  },
+  "gu": {
+    "title": "પુનરાવર્તન પત્રક",
+    "practice": "અભ્યાસ પત્ર",
+    "key": "જવાબોની ચાવી",
+    "print": "પ્રિન્ટ કરો અથવા PDF સાચવો",
+    "library": "લાઇબ્રેરીમાં પાછા જાઓ",
+    "home": "મુખ્ય પાનું",
+    "practice_intro": "પહેલાં યાદ કરીને જવાબો લખો, પછી જવાબોની ચાવી સાથે સરખાવો.",
+    "key_intro": "તમારા તર્કને જવાબ અને તેના આધારરૂપ ફકરાઓ સાથે સરખાવો.",
+    "recall": "આ ખ્યાલ તમારા પોતાના શબ્દોમાં સમજાવો. સામગ્રીની કઈ વિગત તમારી સમજૂતીને ટેકો આપે છે?",
+    "page": "પાનું",
+    "empty": "પુનરાવર્તન પત્રક બનાવવા માટે અભ્યાસખંડમાં સામગ્રી ખોલો અને તેના વિષયો શોધો."
+  }
+}[language] %}
+{% set key = view == 'key' %}
+<!doctype html>
+<html lang="{{ language }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }} · {{ labels.key if key else labels.practice }} · Vidya AI</title>
+  <link rel="icon" href="/static/vidya-icon.png">
+  <link rel="stylesheet" href="/static/app.css">
+  <link rel="stylesheet" href="/static/revision-sheet.css">
+  <script type="module" src="/static/revision-sheet.js"></script>
+</head>
+<body class="sheet">
+  <main>
+    <nav class="sheet-controls" aria-label="{{ labels.title }}">
+      <div class="sheet-links">
+        <a href="/#library">{{ labels.library }}</a>
+        <a class="home-link" href="/"><span aria-hidden="true">←</span> {{ labels.home }}</a>
+      </div>
+      {% if items %}<button class="button primary" id="print-sheet">{{ labels.print }}</button>{% endif %}
+    </nav>
+    <article class="sheet-paper">
+      <header>
+        <p class="sheet-brand"><img src="/static/vidya-icon.png" width="30" height="30" alt=""> Vidya AI</p>
+        <h1>{{ title }}</h1>
+        <h2>{{ labels.key if key else labels.practice }}</h2>
+        <p>{{ labels.empty if not items else labels.key_intro if key else labels.practice_intro }}</p>
+      </header>
+      {% if items %}
+      <nav class="sheet-tabs" aria-label="{{ labels.title }}">
+        <a href="?view=practice" {% if not key %}aria-current="page"{% endif %}>{{ labels.practice }}</a>
+        <a href="?view=key" {% if key %}aria-current="page"{% endif %}>{{ labels.key }}</a>
+      </nav>
+      <ol class="sheet-topics">
+        {% for item in items %}
+        <li>
+          <h3>{{ item.name }}</h3>
+          {% if item.prompt or not key %}<p>{{ item.prompt or labels.recall }}</p>{% endif %}
+          {% if key %}
+          {% if item.answer not in item.evidence|map(attribute='quote') %}
+          <p class="sheet-answer">{{ item.answer }}</p>
+          {% endif %}
+          {% for ref in item.evidence %}
+          <blockquote>{{ ref.quote }} <cite>{{ labels.page }} {{ ref.page }}</cite></blockquote>
+          {% endfor %}
+          {% else %}
+          <div class="writing-space" aria-hidden="true"></div>
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ol>
+      {% endif %}
+    </article>
+  </main>
+</body>
+</html>

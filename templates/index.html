@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F8F7F3">
+  <meta name="description" content="Vidya turns your study material into a quiet room for learning, practice, and revision.">
+  <title>Vidya AI · Your quiet study room</title>
+  <link rel="icon" href="/static/vidya-icon.png" type="image/png">
+  <link rel="stylesheet" href="/static/app.css">
+  <script defer src="/static/app.js" type="module"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div id="landing">
+    <header class="landing-head frame">
+      <a href="#" class="brand" aria-label="Vidya AI home"><img class="brand-icon" width="40" height="40" src="/static/vidya-icon.png" alt=""><img class="brand-wordmark" width="105" height="33" src="/static/vidya-wordmark.png" alt=""></a>
+      <nav aria-label="Main navigation">
+        <a href="#method" class="nav-link">How it works</a>
+        <a class="account-link" href="/login">Sign in</a>
+        <a class="account-link" href="/register">Register</a>
+        <button type="button" class="button outline" data-go="overview">Open study room <span aria-hidden="true">↗</span></button>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="hero frame" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="kicker"><span class="kicker-line"></span> A quiet space to study</p>
+          <h1 id="hero-title" tabindex="-1">Don't just learn.<br><em>Understand.</em></h1>
+          <p class="hero-description">Turn your study material into a personal AI tutor that discovers what you understand, helps repair knowledge gaps and guides you toward mastery.</p>
+          <div class="actions">
+            <button type="button" class="button primary" data-go="library">Start learning <span aria-hidden="true">→</span></button>
+            <button type="button" class="button outline" data-action="sample">Try sample material</button>
+          </div>
+          <p class="hero-note"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5c4-2 7-1 9 1 2-2 5-3 9-1v14c-4-2-7-1-9 1-2-2-5-3-9-1V5Zm9 1v14"/></svg> Start with a PDF or your own notes. <a class="account-link" href="/guest">Continue as guest</a></p>
+        </div>
+        <div class="preview-stage">
+          <article class="preview-book" aria-labelledby="preview-title">
+            <img class="preview-photo" src="/static/study-images/campus-library.webp" width="1080" height="720" alt="Students reading in a sunlit university library" fetchpriority="high">
+            <div class="preview-body">
+              <p class="preview-kicker">LIGHT &amp; LEAVES</p>
+              <h2 id="preview-title">Light and photosynthesis</h2>
+              <p>Plants use light energy to make sugars from carbon dioxide and water.</p>
+              <div class="preview-source"><span class="quote-mark" aria-hidden="true">“</span><div><p>When light is scarce, increasing light can raise the rate of photosynthesis if the plant has enough water and carbon dioxide.</p><a href="/static/sample-materials/light-and-leaves.pdf#page=1" target="_blank" rel="noopener">Read the sample · Page 1 <span aria-hidden="true">↗</span></a></div></div>
+            </div>
+          </article>
+          <div class="preview-caption"><span aria-hidden="true"></span> A page from the Vidya Study Room</div>
+        </div>
+      </section>
+      <section class="method" id="method" aria-labelledby="method-title">
+        <div class="frame">
+          <p class="kicker"><span class="kicker-line"></span> How it works</p>
+          <h2 id="method-title">A little wiser every day.</h2>
+          <div class="method-grid">
+            <article>
+              <img src="/static/study-images/botanical-notebook.webp" width="1080" height="720" loading="lazy" decoding="async" alt="A leaf and a pencil drawing on facing notebook pages">
+              <h3>Bring your material</h3><p>Upload a PDF, add a photo of your notes, or paste text. Your source stays within reach as you study.</p></article>
+            <article>
+              <img src="/static/study-images/peer-learning.webp" width="1080" height="720" loading="lazy" decoding="async" alt="Two students discussing a sketch at a campus table">
+              <h3>Find the gaps</h3><p>Explain concepts in your own words. See what you understood and which passages can help with what you missed.</p></article>
+            <article>
+              <img src="/static/study-images/campus-courtyard.webp" width="1080" height="720" loading="lazy" decoding="async" alt="A tree-lined courtyard with space to sit and read">
+              <h3>Come back to it</h3><p>Try a fresh question, then revisit the concept when your revision is due.</p></article>
+          </div>
+        </div>
+      </section>
+      <section class="sheet-feature frame" aria-labelledby="sheet-feature-title">
+        <img src="/static/study-images/recall-cards.webp" width="1080" height="720" alt="A learner sketching how light travels through a prism on revision cards" loading="lazy">
+        <div>
+          <h2 id="sheet-feature-title">Take your revision to paper.</h2>
+          <p>Open a revision sheet from your library. Recall each topic, then check your reasoning against quotations from your material. Print the practice sheet or save the answer key as a PDF.</p>
+          <button class="button outline" type="button" data-action="sample" data-destination="revision">Try a sample sheet <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="frame footer-grid">
+        <div class="footer-identity">
+          <a href="/" class="brand" aria-label="Vidya AI home">
+            <img class="brand-icon" width="40" height="40" src="/static/vidya-icon.png" alt="">
+            <img class="brand-wordmark" width="105" height="33" src="/static/vidya-wordmark.png" alt="">
+          </a>
+          <p>A personal study room for your notes, questions, and the concepts you want to understand.</p>
+        </div>
+        <nav aria-labelledby="footer-workspace">
+          <h2 id="footer-workspace">Workspace</h2>
+          <ul>
+            <li><a href="#study" data-go="study">Study room</a></li>
+            <li><a href="#library" data-go="library">Library</a></li>
+            <li><a href="#understanding" data-go="understanding">My understanding</a></li>
+            <li><a href="#revisit" data-go="revisit">Revisit</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="footer-resources">
+          <h2 id="footer-resources">Resources</h2>
+          <ul>
+            <li><a href="#method">How it works</a></li>
+            <li><a href="/static/sample-materials/light-and-leaves.pdf" download>Sample study PDF</a></li>
+            <li><button type="button" data-action="sample" data-destination="revision">Sample revision sheet</button></li>
+          </ul>
+        </nav>
+        <section aria-labelledby="footer-privacy">
+          <h2 id="footer-privacy">Your data</h2>
+          <p>AI study tools send relevant passages to your configured provider. You can delete your materials and progress in your workspace.</p>
+          <a href="#settings" data-go="settings">Privacy settings <span aria-hidden="true">→</span></a>
+        </section>
+      </div>
+      <div class="footer-bottom"><div class="frame">
+        <small>© 2026 Vidya AI</small>
+        <a href="#landing">Back to top <span aria-hidden="true">↑</span></a>
+      </div></div>
+    </footer>
+  </div>
+  <div id="application" hidden>
+    <div class="app-shell">
+      <aside id="sidebar" class="sidebar" aria-label="Workspace navigation"></aside>
+      <section class="app-body">
+        <header class="app-top" id="app-top"></header>
+        <main id="workspace-main" class="app-content" tabindex="-1"></main>
+      </section>
+    </div>
+  </div>
+  <dialog id="source-drawer" class="drawer" aria-labelledby="source-title"></dialog>
+  <dialog id="confirm-dialog" class="confirm" aria-labelledby="confirm-title"></dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

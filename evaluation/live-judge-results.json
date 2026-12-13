@@ -1,0 +1,277 @@
+{
+  "date": "2026-12-12",
+  "transport": "Live configured provider APIs",
+  "scenariosPassed": 5,
+  "sourceReferencesChecked": 62,
+  "J01": {
+    "passed": true,
+    "scores": [
+      0,
+      0,
+      4,
+      8,
+      10
+    ],
+    "attempts": [
+      {
+        "question": "A potted plant is moved into a much drier room and placed under a bright lamp. Its stomata are now mostly closed. A student doubles the lamp's brightness and finds almost no increase in the plant's sugar production. Explain why the extra light has so little effect. Then say what the result suggests about which factor is currently limiting photosynthesis, and how the student could design a fair test of that idea.",
+        "language": "en",
+        "answer": "Closing the stomata lets in more carbon dioxide, so the plant is short of darkness. Increasing the lamp heats the sugar away. Changing the lamp, soil, water and room temperature together would prove it.",
+        "score": 0,
+        "classification": "Incorrect",
+        "feedback": "This answer does not match the source. The source says the plant closes stomata to slow water loss, and this can reduce the carbon dioxide available for photosynthesis. Carbon dioxide then likely limits the rate, so doubling the light adds almost nothing. Your answer says closing stomata lets in more carbon dioxide, which is the reverse. The sentences 'short of darkness' and 'heats the sugar away' are not supported by the source. For the test, the source says to change one factor and keep the others as constant as possible. For example, add carbon dioxide to one of two identical plants. If only that plant's rate rises, that supports carbon dioxide being limiting. Changing several factors together would not show which one mattered.",
+        "evidence": [
+          {
+            "id": "p2-1",
+            "method": "pdf",
+            "page": 2,
+            "quote": "Closing stomata conserves water, but it can also reduce the carbon dioxide available for photosynthesis."
+          },
+          {
+            "id": "p2-1",
+            "method": "pdf",
+            "page": 2,
+            "quote": "When water is scarce, the plant can close stomata to slow this loss."
+          },
+          {
+            "id": "p1-1",
+            "method": "pdf",
+            "page": 1,
+            "quote": "Once another resource limits the rate, adding more light alone may have little effect."
+          },
+          {
+            "id": "p3-1",
+            "method": "pdf",
+            "page": 3,
+            "quote": "To test which resource currently limits the rate, change one candidate factor while keeping the others as constant as possible."
+          }
+        ]
+      },
+      {
+        "question": "A student wrote these notes:\n\nNote 1: \"When a plant is moved into a drier room, it closes its stomata. This lets in more carbon dioxide, so under a bright lamp it should make more sugar.\"\n\nNote 2: \"To test whether carbon dioxide limits my aquatic plant, I will add dissolved carbon dioxide, move the lamp closer and warm the water, all at the same time. If the bubbles increase, carbon dioxide was the limiting factor.\"\n\nFind the mistake in each note. Correct each one using the ideas from the passages, and explain why your correction works.",
+        "language": "en",
+        "answer": "Both notes are right. Closing each pore pumps more carbon dioxide into the leaf, and changing all the factors at once proves exactly which one caused the change.",
+        "score": 0,
+        "classification": "Incorrect",
+        "feedback": "Neither note is correct. In Note 1, the source says closing stomata conserves water but can reduce the carbon dioxide available for photosynthesis, and brighter light does not remove that constraint. In Note 2, changing carbon dioxide, light and temperature together means you cannot tell which change caused more bubbles. The source's method is to change one candidate factor while keeping the others as constant as possible. The increase after adding a single resource is what supports limitation by that resource.",
+        "evidence": [
+          {
+            "id": "p2-1",
+            "method": "pdf",
+            "page": 2,
+            "quote": "Closing stomata conserves water, but it can also reduce the carbon dioxide available for photosynthesis."
+          },
+          {
+            "id": "p2-1",
+            "method": "pdf",
+            "page": 2,
+            "quote": "Brightening the room does not remove that constraint."
+          },
+          {
+            "id": "p3-1",
+            "method": "pdf",
+            "page": 3,
+            "quote": "To test which resource currently limits the rate, change one candidate factor while keeping the others as constant as possible."
+          },
+          {
+            "id": "p3-1",
+            "method": "pdf",
+            "page": 3,
+            "quote": "A rate increase after adding a resource supports the idea that it was limiting the original rate."
+          }
+        ]
+      },
+      {
+        "question": "A greenhouse worker has two potted plants of the same kind. Plant X sits in a shaded corner. It is well watered and its stomata are open. Plant Y sits on a bright, sunny bench in a very dry spot and its stomata are mostly closed. The worker has one extra lamp and can give it to only one plant. Compare the two plants: what is most likely limiting the rate of photosynthesis in each, and which plant is more likely to make noticeably more sugar when given the lamp? Explain your reasoning.",
+        "language": "en",
+        "answer": "Give the lamp to X. In its shaded corner light is scarce, and brighter light supplies more energy for making sugar.",
+        "score": 4,
+        "classification": "Partially correct",
+        "feedback": "You chose the right plant and gave a sound reason for X: light is scarce there, and more light can raise sugar production. The source adds a condition: this works if the plant has enough water and carbon dioxide. X is well watered with open stomata, so that condition is met.\n\nYour answer leaves out Plant Y, and the question asks you to compare both plants. Y is in bright light, but its mostly closed stomata let in less carbon dioxide. So carbon dioxide is the likely limit on Y, and the lamp would do little for it. That contrast is what supports giving the lamp to X rather than Y.",
+        "evidence": [
+          {
+            "id": "p1-1",
+            "method": "pdf",
+            "page": 1,
+            "quote": "When light is scarce, increasing light can raise the rate of photosynthesis if the plant has enough water and carbon dioxide."
+          },
+          {
+            "id": "p2-1",
+            "method": "pdf",
+            "page": 2,
+            "quote": "Closing stomata conserves water, but it can also reduce the carbon dioxide available for photosynthesis."
+          },
+          {
+            "id": "p1-1",
+            "method": "pdf",
+            "page": 1,
+            "quote": "Once another resource limits the rate, adding more light alone may have little effect."
+          }
+        ]
+      },
+      {
+        "question": "एक जल पौधे की स्टोमैटा पूरी तरह बंद कर दी गई है, लेकिन उसे बहुत तेज प्रकाश और पर्याप्त कार्बन डाइऑक्साइड (भौतिक रूप से उपलब्ध) दी जा रही है। इस स्थिति में शर्करा उत्पादन पर क्या प्रभाव पड़ेगा और क्यों? अपने उत्तर में प्रकाश, पानी, कार्बन डाइऑक्साइड और स्टोमैटा के बीच के संबंध को समझाएँ।",
+        "language": "hi",
+        "answer": "रंध्र बंद होने पर जलवाष्प कम निकलती है और पानी बचता है। साथ ही बाहर उपलब्ध कार्बन डाइऑक्साइड का प्रवेश पत्ती में घट जाता है। प्रकाश से ऊर्जा मिलती है, पर पौधे को शर्करा बनाने के लिए पानी और कार्बन डाइऑक्साइड भी चाहिए। पत्ती के भीतर कार्बन डाइऑक्साइड सीमित होने से तेज रोशनी के बावजूद शर्करा उत्पादन घटेगा।",
+        "score": 8,
+        "classification": "Correct",
+        "feedback": "आपका उत्तर मुख्यतः सही है। स्रोत के अनुसार रंध्र बंद होने से पानी बचता है, पर प्रकाश संश्लेषण के लिए उपलब्ध CO₂ घट सकती है। तब तेज रोशनी में भी शर्करा कम बन सकती है। और मजबूत उत्तर में यह जोड़ें कि जब कोई अन्य संसाधन दर को सीमित करता है, तो केवल प्रकाश बढ़ाने का प्रभाव बहुत कम होता है। यहाँ CO₂ सीमित कारक है।",
+        "evidence": [
+          {
+            "id": "p2-1",
+            "method": "pdf",
+            "page": 2,
+            "quote": "Closing stomata conserves water, but it can also reduce the carbon dioxide available for photosynthesis."
+          },
+          {
+            "id": "p1-1",
+            "method": "pdf",
+            "page": 1,
+            "quote": "Once another resource limits the rate, adding more light alone may have little effect."
+          },
+          {
+            "id": "p3-1",
+            "method": "pdf",
+            "page": 3,
+            "quote": "A limiting factor is a resource or condition that constrains the current rate."
+          }
+        ]
+      },
+      {
+        "question": "એક વિદ્યાર્થી એક જળચર છોડ પર પ્રયોગ કરે છે. શરૂઆતમાં છોડ ઝાંખા પ્રકાશમાં છે અને થોડા જ ઓક્સિજન પરપોટા છોડે છે. વિદ્યાર્થી પહેલા દીવો નજીક લાવે છે (પાણીનું તાપમાન અને કાર્બન ડાયોક્સાઇડ પુરવઠો સમાન રાખે છે) અને પરપોટા વધે છે. પછી તે દીવો વધુ નજીક લાવે છે, પણ પરપોટા લગભગ વધતા નથી. (1) શરૂઆતમાં પરપોટા વધવાનું કારણ શું હોઈ શકે? (2) પછીથી વધારાનો પ્રકાશ કેમ ઓછી અસર કરે છે અને તેનો અર્થ શું થાય? (3) હવે કયું પરિબળ મર્યાદિત કરે છે તે ચકાસવા એક યોગ્ય, ન્યાયી પરીક્ષણ કેવી રીતે કરવું? તમારા શબ્દોમાં સમજાવો.",
+        "language": "gu",
+        "answer": "શરૂઆતમાં પ્રકાશ ઓછો હતો. દીવો નજીક લાવતાં વધુ પ્રકાશ ઊર્જા મળી અને પાણી તથા કાર્બન ડાયોક્સાઇડ પૂરતાં હોય તો પ્રકાશસંશ્લેષણનો દર વધે છે. તાપમાન અને કાર્બન ડાયોક્સાઇડ સમાન રાખ્યાં હોવાથી વધુ ઓક્સિજન પરપોટા તેનો પુરાવો છે. બીજી વાર ઓછો ફેર પડ્યો એટલે હવે પ્રકાશ મુખ્ય મર્યાદિત પરિબળ ન પણ હોય. બીજું પરિબળ, જેમ કે કાર્બન ડાયોક્સાઇડ, મર્યાદા બની શકે છે, પરંતુ એટલી માહિતીથી ચોક્કસ કહી ન શકાય. તે તપાસવા સમાન બે જળચર છોડને સમાન પ્રકાશ અને તાપમાનમાં રાખું, ફક્ત એકમાં ઓગળેલો કાર્બન ડાયોક્સાઇડ વધારું અને સમાન સમય દરમિયાન બંનેના પરપોટા ગણું. ફક્ત તે છોડમાં દર વધે તો મૂળ પરિસ્થિતિમાં કાર્બન ડાયોક્સાઇડ મર્યાદિત હતો એ વિચારને ટેકો મળશે.",
+        "score": 10,
+        "classification": "Correct",
+        "feedback": "તમારો જવાબ સ્રોત સાથે સુસંગત અને સંપૂર્ણ છે. તમે સાવચેતીથી કહ્યું કે માત્ર આ માહિતીથી CO2 જ મર્યાદા છે એમ ચોક્કસ કહી ન શકાય, જે સારું વૈજ્ઞાનિક વલણ છે. તમારું પરીક્ષણ ન્યાયી છે કારણ કે ફક્ત CO2 બદલાય છે અને બાકી બધું સમાન રહે છે.",
+        "evidence": [
+          {
+            "id": "p1-1",
+            "method": "pdf",
+            "page": 1,
+            "quote": "Once another resource limits the rate, adding more light alone may have little effect."
+          },
+          {
+            "id": "p3-1",
+            "method": "pdf",
+            "page": 3,
+            "quote": "The same factor does not limit photosynthesis in every situation."
+          },
+          {
+            "id": "p3-1",
+            "method": "pdf",
+            "page": 3,
+            "quote": "change one candidate factor while keeping the others as constant as possible."
+          }
+        ]
+      }
+    ]
+  },
+  "J02": {
+    "passed": true,
+    "material": "Newly generated 16-page PDF containing six original short subject passages repeated across pages",
+    "readablePages": 16,
+    "topics": [
+      "Address bus and data bus",
+      "Series circuit: resistance, current and voltage",
+      "Median versus mean",
+      "Stomata and the water–carbon dioxide trade-off",
+      "Pavement, infiltration and surface runoff",
+      "Baseline, controlled conditions and repetition when testing an intervention"
+    ],
+    "question": "A designer has a processor with 10 address lines and an 8-bit data bus. She plans to upgrade the data bus to 32 bits while leaving the address lines unchanged. A colleague says this upgrade will let the processor reach four times as many memory locations. Do you agree? Explain what the address bus and the data bus each determine, and state how many locations can be selected before and after the upgrade.",
+    "evidence": [
+      {
+        "id": "p1-1",
+        "method": "pdf",
+        "page": 1,
+        "quote": "A processor's address bus selects a memory location."
+      },
+      {
+        "id": "p1-1",
+        "method": "pdf",
+        "page": 1,
+        "quote": "Increasing data bus width does not add addressable locations when address lines are unchanged."
+      }
+    ]
+  },
+  "J03": {
+    "passed": true,
+    "supported": {
+      "answer": "A brighter lamp only helps if light is the factor limiting photosynthesis. A dry leaf is likely limited by something else.\n\n- When water is scarce, the plant can close its stomata to slow water loss.\n- Stomata are also the pores through which carbon dioxide enters the leaf.\n- With the stomata mostly closed, less carbon dioxide reaches the leaf, so photosynthesis can be limited by carbon dioxide even in bright light.\n- Photosynthesis needs carbon dioxide as well as light, so extra light cannot make up for the missing carbon dioxide. The plant may therefore make little sugar.\n\nThis fits the idea of a limiting factor. Once another resource limits the rate, adding more light alone may have little effect. To check which factor is limiting, change one candidate factor and keep the others as constant as possible. If the rate rises only when carbon dioxide is added, that supports carbon dioxide limitation.",
+      "covered": true,
+      "evidence": [
+        {
+          "id": "p2-1",
+          "method": "pdf",
+          "page": 2,
+          "quote": "Closing stomata conserves water, but it can also reduce the carbon dioxide available for photosynthesis."
+        },
+        {
+          "id": "p2-1",
+          "method": "pdf",
+          "page": 2,
+          "quote": "Even in bright light, a dry plant may make less sugar if its stomata are mostly closed."
+        },
+        {
+          "id": "p1-1",
+          "method": "pdf",
+          "page": 1,
+          "quote": "Once another resource limits the rate, adding more light alone may have little effect."
+        },
+        {
+          "id": "p3-1",
+          "method": "pdf",
+          "page": 3,
+          "quote": "A rate increase after adding a resource supports the idea that it was limiting the original rate."
+        }
+      ]
+    },
+    "outsideSource": {
+      "answer": "This isn't covered in your study material. Upload additional relevant material if you would like to explore this topic.",
+      "covered": false,
+      "evidence": []
+    }
+  },
+  "J04": {
+    "passed": true,
+    "assessmentLanguages": [
+      "en",
+      "en",
+      "en",
+      "hi",
+      "gu"
+    ],
+    "chatLanguages": [
+      "hi",
+      "gu"
+    ],
+    "translatedQuestionKeptIdAndCitations": true,
+    "hindiFollowupAudit": {
+      "originalScore": 8,
+      "recheckScore": 10,
+      "missing": [],
+      "explanation": "आपका उत्तर स्रोत के अनुरूप है। रंध्र बंद होने से जल की हानि घटती है, पर CO₂ का प्रवेश भी घटता है। तेज प्रकाश अकेले इस कमी की भरपाई नहीं कर सकता, क्योंकि CO₂ सीमित कारक बन जाती है। इसलिए शर्करा उत्पादन घटेगा।"
+    }
+  },
+  "J05": {
+    "passed": true,
+    "afterTwoWrong": "Weak",
+    "freshQuestionFromLiveBrowser": {
+      "passed": true,
+      "topic": "t1",
+      "language": "gu"
+    }
+  },
+  "scanChecks": {
+    "kind": "Printed test sentence rendered to JPEG",
+    "Anthropic": {
+      "verbatim": true,
+      "reliable": true
+    },
+    "Gemini": {
+      "verbatim": true,
+      "reliable": true
+    }
+  }
+}

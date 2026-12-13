@@ -1,0 +1,17 @@
+.account-layout {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%;padding-block:clamp(26px,5vh,60px)}
+.account-copy {width:min(100%,410px);margin:auto}
+.account-copy h1 {font-size:clamp(40px,4.7vw,58px);letter-spacing:-.05em;margin:12px 0}
+.account-copy h1+p,.account-switch {color:var(--muted)}
+.account-actions {display:grid;gap:14px;margin:24px 0 16px}
+.account-actions input {min-width:0;font-weight:400}
+.account-actions .meta {margin-top:-10px}
+.account-actions .button {min-height:46px}
+.show-password {display:flex;align-items:center;gap:6px;font-size:14px;font-weight:500;cursor:pointer}
+.show-password input {accent-color:var(--forest);width:16px;height:16px;margin:0}
+.account-switch {font-size:14px;text-align:center}
+.account-switch a {font-weight:650}
+.account-photo {display:block;width:100%;height:clamp(460px,72vh,760px);object-fit:cover;border-radius:14px}
+@media(max-width:760px) {
+  .account-layout {display:block}
+  .account-photo {display:none}
+}

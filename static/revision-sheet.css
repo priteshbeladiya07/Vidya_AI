@@ -1,0 +1,26 @@
+.sheet main {max-width:830px;margin:auto;padding:24px clamp(12px,4vw,32px) 48px}
+.sheet-controls,.sheet-links,.sheet-tabs,.sheet-brand {display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.sheet-controls {justify-content:space-between;margin-bottom:18px}
+.sheet-paper {background:var(--surface);padding:clamp(18px,5vw,52px);border:1px solid var(--line);overflow-wrap:anywhere}
+.sheet-brand {gap:8px;font-weight:700;color:var(--forest)}
+.sheet-paper h1 {margin:.5em 0 .2em;font-size:clamp(32px,5vw,48px)}
+.sheet-paper h2 {margin:0 0 .35em;font-size:24px}
+.sheet-tabs {margin-block:20px;border-bottom:1px solid var(--line)}
+.sheet-tabs a {padding-block:8px;text-decoration:none}
+.sheet-tabs [aria-current] {font-weight:700;border-bottom:2px solid var(--forest)}
+.sheet-topics {margin:1.5em 0 0;padding-inline-start:1.6em}
+.sheet-topics li {padding-inline-start:.3em;margin-top:1.6em}
+.sheet-topics li::marker {font-weight:700;color:var(--forest)}
+.sheet-topics h3 {font-size:21px;margin-bottom:.4em}
+.sheet-answer {margin-top:.65em}
+.sheet-paper blockquote {margin:.8em 0;padding-inline-start:14px;border-inline-start:2px solid var(--gold)}
+.sheet-paper cite {display:block;color:var(--muted);font-size:.88em;font-style:normal}
+.writing-space {margin:.6em 0;height:4.5em;border-block-end:1px solid #b5bcb1}
+@page {margin:17mm}
+@media print {
+  .sheet,.sheet-paper {background:white;color:black}
+  .sheet main,.sheet-paper {max-width:none;margin:0;padding:0;border:0}
+  .sheet-controls,.sheet-tabs {display:none}
+  .sheet-topics li {break-inside:avoid}
+  .sheet-paper header {break-after:avoid}
+}

@@ -1,0 +1,63 @@
+{% set register = mode == 'register' %}
+{% set guest = mode == 'guest' %}
+{% set title = 'Create account' if register else 'Guest access' if guest else 'Sign in' %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }} · Vidya AI</title>
+  <link rel="icon" href="/static/vidya-icon.png">
+  <link rel="stylesheet" href="/static/app.css">
+  <link rel="stylesheet" href="/static/account.css">
+  <script type="module" src="/static/account.js"></script>
+</head>
+<body>
+  <header class="frame landing-head">
+    <a href="/" class="brand" aria-label="Vidya AI home">
+      <img class="brand-icon" width="40" height="40" src="/static/vidya-icon.png" alt="">
+      <img class="brand-wordmark" width="105" height="33" src="/static/vidya-wordmark.png" alt="">
+    </a>
+    <a class="home-link" href="/">← Home</a>
+  </header>
+  <main class="account-layout frame">
+    <div class="account-copy">
+      <p class="kicker"><span class="kicker-line"></span>{{ title }}</p>
+      {% if guest %}
+      <h1>Study as a guest.</h1>
+      <p>Your library and progress stay linked to this browser. Clearing its cookies removes your access. Create an account whenever you want to keep this workspace across browsers.</p>
+      <div class="account-actions">
+        <a class="button primary" href="/#overview">Continue as guest →</a>
+        <a class="button outline" href="/register">Create account</a>
+      </div>
+      {% else %}
+      <h1>{{ 'Make Vidya yours.' if register else 'Welcome back.' }}</h1>
+      <p>{{ 'Your guest materials and progress will become part of this account.' if register else 'Sign in to return to your library and pick up where you left off.' }}</p>
+      <form class="account-actions" method="post" data-mode="{{ mode }}" data-scope="{{ scope }}">
+        {% if register %}
+        <label class="field">Your name<input name="name" autocomplete="name" maxlength="60" required></label>
+        {% endif %}
+        <label class="field">Email address<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+        <label class="field">Password
+          <input type="password" name="password" maxlength="256" required
+            {% if register %}autocomplete="new-password" minlength="12" aria-describedby="password-help"{% else %}autocomplete="current-password"{% endif %}>
+        </label>
+        {% if register %}
+        <p class="meta" id="password-help">Use at least 12 characters.</p>
+        <label class="field">Confirm password<input type="password" name="confirmation" maxlength="256" autocomplete="new-password" required></label>
+        {% endif %}
+        <label class="show-password"><input type="checkbox" id="show-password"> Show password{{ 's' if register }}</label>
+        <p class="alert" role="alert" hidden></p>
+        <button type="submit" class="button primary">{{ title }} →</button>
+        <a href="/guest" class="button outline">Continue as guest</a>
+      </form>
+      {% endif %}
+      <p class="account-switch">
+        {% if mode == 'login' %}New to Vidya? <a href="/register">Create account</a>
+        {% else %}Already have an account? <a href="/login">Sign in</a>{% endif %}
+      </p>
+    </div>
+    <img class="account-photo" src="/static/study-images/{{ 'campus-courtyard' if guest else 'peer-learning' if register else 'campus-library' }}.webp" alt="">
+  </main>
+</body>
+</html>

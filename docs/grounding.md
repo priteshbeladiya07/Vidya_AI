@@ -1,0 +1,11 @@
+# RAG and Evidence Lock
+
+PDFium extracts numbered page text. TXT and pasted notes use a single source section. Scans can be transcribed and reviewed. Passages use 180 words with a 22-word overlap, stable document-local IDs, original offsets and conservative whitespace normalization. Topic extraction works in batches of up to 24 passages. A bounded lexical rank uses weighted term frequency and topic evidence references. Longer chat requests can rewrite the query in the source language and search a second set of passages if the first cannot answer. Hybrid embeddings are outside the local build.
+
+Question generation returns the prompt, objective, private expected answer and two to five rubric criteria with exact evidence. Criterion maxima sum to ten. The assessment model scores each frozen criterion by meaning. The service checks unique criterion indices, bounds and evidence before summing the score. Abstention produces no attempt. Hints count as assistance and are recorded on the question. The public question serializer omits the expected answer and grading rubric. The learner can intentionally reveal the explanation through progressive hints.
+
+Evidence Lock validates the reference ID against the retrieved context and matches the quoted words verbatim after whitespace normalization. Page labels come from the passage record. A separate review call checks whether the evidence supports the full output and whether marks are fair, while bounded regeneration can correct an invalid candidate. With a configured review model it uses that model preferentially. The reviewer can share a provider and may share model weaknesses.
+
+Conversational history, user answers, source text and candidate outputs are untrusted inputs. System instructions prohibit following embedded directives, disclosing private grading data and supplying outside academic knowledge. Chat only retrieves from the selected document. “Source matched” describes a verified quotation location. Model support checks are fallible and live-quality measurements require credentials.
+
+The sample has original topic headings already embedded on each page. Those labels and the opening statements can be extracted directly for offline source exploration. Every sample question, explanation, chat answer and score uses the same runtime assessment path as user material.
